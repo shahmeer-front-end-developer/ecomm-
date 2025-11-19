@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shah’s Electro Mart</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ADMIN ACCESS BUTTON -->
+<a href="admin.html" style="position:fixed; top:10px; right:10px; background:#222; color:#fff; padding:8px 14px; border-radius:6px; text-decoration:none;">Admin Panel</a>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">Shah’s <span>Electro Mart</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <h1>Upgrade Your Tech. Upgrade Your Life.</h1>
+    <p>Modern gadgets, smart solutions, unbeatable prices.</p>
+    <button onclick="scrollToProducts()">Shop Now</button>
+</section>
+
+<!-- CATEGORY FILTER -->
+<section id="categories" class="categories">
+    <h2>Shop by Category</h2>
+    <div class="category-grid">
+        <button class="category-btn active" data-category="all">All</button>
+        <button class="category-btn" data-category="smart">Smart Accessories</button>
+        <button class="category-btn" data-category="phone">Phone Tech</button>
+        <button class="category-btn" data-category="home">Home Tech</button>
+        <button class="category-btn" data-category="car">Car Gadgets</button>
+        <button class="category-btn" data-category="personal">Personal Electronics</button>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products">
+    <h2>Featured Products</h2>
+    <div class="product-grid" id="product-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <h2>About Shah’s Electro Mart</h2>
+    <p>Shah’s Electro Mart is your one-stop destination for affordable, modern, and high-quality electronics. We deliver reliable gadgets from trusted suppliers directly to your doorstep. Tech made simple, affordable, and exciting.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 Shah’s Electro Mart • All Rights Reserved</p>
+</footer>
+
+<script>
+// Load products from localStorage OR default
+let defaultProducts = [
+    {name:"SmartFit Pro Watch", price:"$79.99", category:"smart", img:"https://via.placeholder.com/200"},
+    {name:"SonicWave Wireless Earbuds", price:"$34.99", category:"smart", img:"https://via.placeholder.com/200"},
+    {name:"HyperCharge 45W Fast Charger", price:"$19.99", category:"phone", img:"https://via.placeholder.com/200"},
+    {name:"UltraSlim Power Bank", price:"$24.99", category:"phone", img:"https://via.placeholder.com/200"},
+    {name:"LED RGB Strip Lights", price:"$18.99", category:"home", img:"https://via.placeholder.com/200"},
+    {name:"Smart WiFi Bulb", price:"$14.99", category:"home", img:"https://via.placeholder.com/200"},
+    {name:"1080p Dash Camera", price:"$39.99", category:"car", img:"https://via.placeholder.com/200"},
+    {name:"Dual USB Car Fast Charger", price:"$8.99", category:"car", img:"https://via.placeholder.com/200"},
+    {name:"Electric Beard Trimmer", price:"$29.99", category:"personal", img:"https://via.placeholder.com/200"},
+    {name:"Neck Relax Pro Massager", price:"$39.99", category:"personal", img:"https://via.placeholder.com/200"}
+];
+
+let products = JSON.parse(localStorage.getItem('products')) || defaultProducts;
+
+const productGrid = document.getElementById("product-grid");
+const categoryButtons = document.querySelectorAll(".category-btn");
+
+function renderProducts(filter="all"){
+    productGrid.innerHTML = "";
+    const filtered = filter === "all" ? products : products.filter(p => p.category === filter);
+
+    filtered.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+            <img src="${p.img}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p>${p.price}</p>
+            <button>Add to Cart</button>
+        `;
+        productGrid.appendChild(card);
+    });
+}
+
+renderProducts();
+
+categoryButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        categoryButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const category = btn.getAttribute("data-category");
+        renderProducts(category);
+        scrollToProducts();
+    });
+});
+
+function scrollToProducts(){
+    document.getElementById("products").scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
